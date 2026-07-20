@@ -45,8 +45,13 @@ function AddBlogForm() {
     let shortDescription = "";
     let content = "";
 
-    const titleMatch = text.match(/Title:\s*(.*?)(?=\n\n|\nShort Description:|$)/s);
-    const descMatch = text.match(/Short Description:\s*(.*?)(?=\n\n|\nContent:|$)/s);
+    const titleMatch = text.match(
+      /Title:\s*([\s\S]*?)(?=\n\n|\nShort Description:|$)/
+    );
+
+    const descMatch = text.match(
+      /Short Description:\s*([\s\S]*?)(?=\n\n|\nContent:|$)/
+    );
     const contentMatch = text.match(/Content:\s*([\s\S]*)/);
 
     if (titleMatch) title = titleMatch[1].trim();
