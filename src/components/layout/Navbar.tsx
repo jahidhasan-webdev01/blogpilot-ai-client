@@ -27,14 +27,17 @@ export const Navbar = () => {
           <Link href="/about" className="text-slate-700 hover:text-indigo-600 transition-colors">
             About
           </Link>
+          <Link href="/contact" className="text-slate-700 hover:text-indigo-600 transition-colors">
+            Contact
+          </Link>
 
           {user && (
             <>
-              <Link href="/items/add" className="text-slate-700 hover:text-indigo-600 transition-colors">
-                Add Item
+              <Link href="/blogs/add" className="text-slate-700 hover:text-indigo-600 transition-colors">
+                Add Blog
               </Link>
-              <Link href="/items/manage" className="text-slate-700 hover:text-indigo-600 transition-colors">
-                Manage Items
+              <Link href="/blogs/manage" className="text-slate-700 hover:text-indigo-600 transition-colors">
+                Manage Blogs
               </Link>
             </>
           )}
@@ -68,30 +71,69 @@ export const Navbar = () => {
       {/* Mobile Drawer */}
       {isOpen && (
         <div className="md:hidden bg-white px-4 pt-2 pb-4 space-y-2 border-t border-slate-200 shadow-lg">
-          <Link href="/" className="block py-2 text-slate-700 font-medium">
+          <Link
+            href="/"
+            onClick={() => setIsOpen(false)}
+            className="block py-2 text-slate-700 font-medium"
+          >
             Home
           </Link>
-          <Link href="/explore" className="block py-2 text-slate-700 font-medium">
+          <Link
+            href="/explore"
+            onClick={() => setIsOpen(false)}
+            className="block py-2 text-slate-700 font-medium"
+          >
             Explore
           </Link>
-          <Link href="/about" className="block py-2 text-slate-700 font-medium">
+          <Link
+            href="/about"
+            onClick={() => setIsOpen(false)}
+            className="block py-2 text-slate-700 font-medium"
+          >
             About
           </Link>
+          <Link
+            href="/contact"
+            onClick={() => setIsOpen(false)}
+            className="block py-2 text-slate-700 font-medium"
+          >
+            Contact
+          </Link>
+
           {user && (
             <>
-              <Link href="/items/add" className="block py-2 text-slate-700 font-medium">
-                Add Item
+              <Link
+                href="/blogs/add"
+                onClick={() => setIsOpen(false)}
+                className="block py-2 text-slate-700 font-medium"
+              >
+                Add Blog
               </Link>
-              <Link href="/items/manage" className="block py-2 text-slate-700 font-medium">
-                Manage Items
+              <Link
+                href="/blogs/manage"
+                onClick={() => setIsOpen(false)}
+                className="block py-2 text-slate-700 font-medium"
+              >
+                Manage Blogs
               </Link>
-              <button onClick={() => logout()} className="block py-2 text-red-600 font-medium">
+              <button
+                onClick={() => {
+                  setIsOpen(false);
+                  logout();
+                }}
+                className="block py-2 text-red-600 font-medium w-full text-left"
+              >
                 Logout
               </button>
             </>
           )}
+
           {!user && (
-            <Link href="/login" className="block py-2 text-indigo-600 font-bold">
+            <Link
+              href="/login"
+              onClick={() => setIsOpen(false)}
+              className="block py-2 text-indigo-600 font-bold"
+            >
               Login
             </Link>
           )}

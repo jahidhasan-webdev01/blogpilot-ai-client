@@ -87,7 +87,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-md disabled:opacity-50 text-sm"
+            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-md disabled:opacity-50 text-sm cursor-pointer"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>
@@ -115,7 +115,7 @@ export default function LoginPage() {
                 setError("Google sign-in failed.");
               }
             }}
-            className="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-3 text-sm bg-white shadow-sm"
+            className="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-3 text-sm bg-white shadow-sm cursor-pointer"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
@@ -141,7 +141,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={handleDemoLogin}
-            className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold py-2.5 rounded-xl transition text-xs border border-indigo-200"
+            className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold py-2.5 rounded-xl transition text-xs border border-indigo-200 cursor-pointer"
           >
             ⚡ Auto-fill Demo Credentials
           </button>
