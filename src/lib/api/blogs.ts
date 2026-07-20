@@ -217,3 +217,72 @@ export const getMyBlogs = async () => {
     return null;
   }
 };
+
+// src/lib/api/blogs.ts (or your API utility file)
+
+export interface AIGeneratePayload {
+  topic: string;
+  category: string;
+  tone: string;
+  length: string;
+}
+
+export const generateAIBlog = async (payload: AIGeneratePayload): Promise<string | null> => {
+  try {
+    // Retrieve token (adjust based on how your auth helper exposes the token)
+    const token = await auth.currentUser?.getIdToken();
+
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/ai/generate-blog`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const result = await response.json();
+    if (response.ok && result.success) {
+      return result.data; // Raw text response from Groq
+    }
+    return null;
+  } catch (err) {
+    console.error("Error generating blog with AI:", err);
+    return null;
+  }
+};
+
+
+// src/lib/api/blogs.ts
+
+export interface ChatPayload {
+  blog: string;
+  message: string;
+}
+
+export const chatWithAI = async (payload: ChatPayload): Promise<string | null> => {
+  try {
+    const token = await auth.currentUser?.getIdToken();
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/ai/chat`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    const result = await response.json();
+    if (response.ok && result.success) {
+      return result.data; // AI response string
+    }
+    return null;
+  } catch (err) {
+    console.error("Error chatting with AI:", err);
+    return null;
+  }
+};

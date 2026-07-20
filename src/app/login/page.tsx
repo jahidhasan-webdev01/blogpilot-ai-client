@@ -32,8 +32,8 @@ export default function LoginPage() {
   };
 
   const handleDemoLogin = () => {
-    setEmail("buyer1@gmail.com");
-    setPassword("DemoPassword123!");
+    setEmail("jahid@gmail.com");
+    setPassword("Jahid@123");
   };
 
   return (
